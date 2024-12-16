@@ -4,15 +4,25 @@ This project is designed to fetch and store historic and live stock data using t
 
 ## Functionality
 
+For a detailed walkthrough of the project's functionality, you can watch the following YouTube video:
+
+[![Stock Historic Data Functionality](https://img.youtube.com/vi/4hRqNl2Iyz8/0.jpg)](https://www.youtube.com/watch?v=4hRqNl2Iyz8)
+
 ### Route: /
 - Stock Historic Data Visualization Chart
 - Data from Historic Database
 
+![Historic Data Chart](images/historic_data_chart.png)
+
 ### Route: /live
 - Stock Live Data Visualization and sending data to live_database
 
+![Live Data Chart](images/live_data_chart.png)
+
 ### Route: /onlylive
 - Only Tick per second Data for Data Visualization 
+
+![Only Live Data Chart](images/only_live_data_chart.png)
 
 ## Installation
 
