@@ -12,17 +12,17 @@ For a detailed walkthrough of the project's functionality, you can watch the fol
 - Stock Historic Data Visualization Chart
 - Data from Historic Database
 
-![Historic Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/images/historic_data_chart.png?raw=true)
+![Historic Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/images/HistoricDataChart.png?raw=true)
 
 ### Route: /live
 - Stock Live Data Visualization and sending data to live_database
 
-![Live Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/images/live_data_chart.png?raw=true)
+![Live Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/images/LiveDataChart.png?raw=true)
 
 ### Route: /onlylive
 - Only Tick per second Data for Data Visualization 
 
-![Only Live Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/images/only_live_data_chart.png?raw=true)
+![Only Live Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/images/OnlyDataLive.png?raw=true)
 
 ## Installation
 
@@ -69,4 +69,4 @@ For a detailed walkthrough of the project's functionality, you can watch the fol
 
 This project is licensed under the MIT License.
 
-![Alt text](https://github.com/abhiwer/stock_historic_data/blob/main/images/only_live_data_chart.png?raw=true)
+![Alt text](https://github.com/abhiwer/stock_historic_data/blob/main/images/OnlyDataLive.png?raw=true)
