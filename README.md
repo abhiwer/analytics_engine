@@ -69,4 +69,4 @@ For a detailed walkthrough of the project's functionality, you can watch the fol
 
 This project is licensed under the MIT License.
 
-<!-- ![Alt text](https://github.com/abhiwer/stock_historic_data/blob/main/image.png?raw=true) -->
+![Alt text](https://github.com/abhiwer/stock_historic_data/blob/main/images/only_live_data_chart.png?raw=true)
