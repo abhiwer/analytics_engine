@@ -1,0 +1,40 @@
+import unittest
+from flask import Flask
+from app import create_app  # Adjust the import to match your project structure
+
+class TestRoutes(unittest.TestCase):
+
+    def setUp(self):
+        self.app = create_app()
+        self.client = self.app.test_client()
+        self.app_context = self.app.app_context()
+        self.app_context.push()
+
+    def tearDown(self):
+        self.app_context.pop()
+
+    def test_home_route(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Stock Historic Data Visualisation Chart', response.data)
+
+    def test_live_route(self):
+        response = self.client.get('/live')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Stock Live Data Visualisation', response.data)
+
+    def test_onlylive_route(self):
+        response = self.client.get('/onlylive')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Only Tick per second Data for Data Visualisation', response.data)
+
+    def test_404_route(self):
+        response = self.client.get('/nonexistent')
+        self.assertEqual(response.status_code, 404)
+
+    def test_post_home_route(self):
+        response = self.client.post('/')
+        self.assertEqual(response.status_code, 405)  # Method Not Allowed
+
+if __name__ == '__main__':
+    unittest.main()
