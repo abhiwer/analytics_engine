@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='stock_historic_data',
-    version='0.1.0',
+    version='0.1.1',
     package_dir={'': 'src'},
     packages=find_packages(where='src'),
     install_requires=[

@@ -7,7 +7,7 @@ package-dir = {"" = "src"}
 
 [project]
 name = "stock_historic_data"
-version = "0.1.0"
+version = "0.1.1"
 description = "A project to fetch and store historic and live stock data using the Yahoo Finance API."
 authors = [
     { name = "Abhinav Priyadarshi", email = "abhinavpriyadarshi2020@gmail.com" }
