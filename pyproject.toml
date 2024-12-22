@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=42", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -44,3 +44,8 @@ dependencies = [
     "Werkzeug==3.0.1",
     "yfinance==0.2.37"
 ]
+dynamic = ["readme", "requires-python", "classifiers", "scripts"]
+
+[project.urls]
+homepage = "https://github.com/abhiwer/stock_historic_data"
+repository = "https://github.com/abhiwer/stock_historic_data"
