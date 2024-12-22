@@ -1,9 +1,20 @@
-import unittest
+import pytest
 import sys
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
-from flask import Flask
-from app import create_app  # Adjust the import to match your project structure
+from src.app import create_app  # Adjust the import to match your project structure
+
+@pytest.fixture
+def app():
+    app = create_app()
+    return app
+
+def test_example(app):
+    client = app.test_client()
+    response = client.get('/')
+    assert response.status_code == 200
+
+import unittest
 
 class TestRoutes(unittest.TestCase):
 
