@@ -2,6 +2,7 @@ import yfinance as yf
 import pandas as pd
 #from datetime import date
 import datetime
+from datetime import date
 import os
 import sqlite3
 
@@ -129,4 +130,3 @@ def live_price_only(currency):
     return date_value, close_value
 
 
-    
