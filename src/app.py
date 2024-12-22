@@ -23,9 +23,12 @@ def create_app():
             return render_template('chart.html', data=close, labels=dates, table_name='BTC_GBP', title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
         elif request.method == "POST":
             table = request.form.get('currency')
-            table = table.replace('-', '_')
-            dates, close = historic.get_hist_data(table_name=table)
-            return render_template('chart.html', data=close, labels=dates, table_name=table, title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
+            if table:
+                table = table.replace('-', '_')
+                dates, close = historic.get_hist_data(table_name=table)
+                return render_template('chart.html', data=close, labels=dates, table_name=table, title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
+            else:
+                return jsonify({'status': 'error', 'message': 'Currency not provided'}), 400
 
     @app.route('/favicon.ico')
     def favicon():
