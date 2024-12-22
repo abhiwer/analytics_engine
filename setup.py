@@ -54,7 +54,7 @@ setup(
     python_requires='>=3.6',
     entry_points={
         'console_scripts': [
-            'your_command=your_module:main_function',
+            'your_command=your_module:your_function',
         ],
     },
     include_package_data=True,
