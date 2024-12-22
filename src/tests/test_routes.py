@@ -1,8 +1,11 @@
 import pytest
 import sys
 import os
+
+# Ensure the src directory is in the sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
-from src.app import create_app  # Adjust the import to match your project structure
+
+from app import create_app  # Adjust the import to match your project structure
 
 @pytest.fixture
 def app():
