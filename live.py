@@ -4,6 +4,7 @@ import yfinance as yf
 from sqlalchemy import create_engine
 import sqlite3
 import utils  # Import the utils module
+import csv  # Import csv module
 
 bp = Blueprint('live', __name__)
 
@@ -79,10 +80,11 @@ def insert_to_db_update_live(table_name, currency_name):
 
 def updater():
     while True:
-        with open('currency_list/1.txt') as f:
-            for line in f:
-                table = line.strip().replace('-', '_').replace('1', '_')
-                currency = line.strip()
+        with open('currency_list/us.csv', newline='') as csvfile:
+            reader = csv.reader(csvfile)
+            for row in reader:
+                table = row[0].replace('-', '_').replace('1', '_')
+                currency = row[0]
                 insert_to_db_update_live(table_name=table, currency_name=currency)
         return False
 

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>{{ header }}</h1>
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/live">Live Data</a></li>
+            <li><a href="/onlylive">Only Live</a></li>
+            <li><a href="/check_historic_update">Check Historic Update</a></li>
+            <li><a href="/get_dates">Get Dates</a></li>
+            <li><a href="/get_currencies">Get Currencies</a></li>
+            <li><a href="/get_updatetheliveDB" target="_blank">Update Live DB</a></li>
+            <li><a href="/get_updatethehistoricDB" target="_blank">Update Historic DB</a></li>
+        </ul>
+    </nav>
+    
+    <form method="post" action="{{ form_action }}">
+        <label for="currency">Choose a Currency</label>
+        <select id="currency" name="currency">
+            {% for currency in currencies %}
+                <option value="{{ currency }}">{{ currency }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit">
+    </form>
+
+    <div style="height: 50vh; width: 50%;">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <script>
+        const labels = {{ labels | tojson | safe }};
+        const data = {
+            labels: labels,
+            datasets: [{
+                label: '{{ table_name }}',
+                backgroundColor: 'rgb(255, 99, 132)',
+                borderColor: 'rgb(255, 99, 132)',
+                data: {{ data | tojson | safe }},
+            }]
+        };
+
+        const config = {
+            type: 'line',
+            data: data,
+            options: { maintainAspectRatio: false }
+        };
+
+        const myChart = new Chart(
+            document.getElementById('myChart'),
+            config
+        );
+    </script>
+</body>
+</html>

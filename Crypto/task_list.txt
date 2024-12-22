@@ -1,0 +1,9 @@
+Update upto now:
+
+Historic and Live difference:
+
+Historic is directly accesing db and displaying historic data which is downloaded
+
+Where as live is getting real time data and also able to add currency wise data via clicking and it can download the data
+
+/only live is realtime data, which is not stored anywhere.

@@ -3,6 +3,7 @@ import pandas as pd
 import yfinance as yf
 from sqlalchemy import create_engine
 import sqlite3
+import csv  # Import csv module
 
 bp = Blueprint('historic', __name__)
 
@@ -87,9 +88,10 @@ def check_historic_update():
 
 @bp.route('/get_updatethehistoricDB')
 def get_updatethehistoricDB():
-    with open('currency_list/1.txt') as f:
-        for line in f:
-            table = line.strip().replace('-', '_').replace('1', '_')
-            currency = line.strip()
+    with open('currency_list/us.csv', newline='') as csvfile:
+        reader = csv.reader(csvfile)
+        for row in reader:
+            table = row[0].replace('-', '_').replace('1', '_')
+            currency = row[0]
             insert_to_db_update_historic(table_name=table, currency_name=currency)
     return jsonify({'status': 'success', 'redirect': '/'})

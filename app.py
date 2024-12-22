@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, send_from_directory
+from flask import Flask, render_template, request, jsonify, send_from_directory, redirect, url_for
 import os
 
 app = Flask(__name__)
@@ -21,10 +21,14 @@ def index():
         dates, close = historic.get_hist_data(table_name='BTC_GBP')
         return render_template('chart.html', data=close, labels=dates, table_name='BTC_GBP', title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
     elif request.method == "POST":
-        table = request.form.get('currency')
-        table = table.replace('-', '_')
-        dates, close = historic.get_hist_data(table_name=table)
-        return render_template('chart.html', data=close, labels=dates, table_name=table, title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
+        currency = request.form.get('currency')
+        return redirect(url_for('currency_data', currency=currency))
+
+@app.route("/<currency>", methods=["GET"])
+def currency_data(currency):
+    table = currency.replace('-', '_')
+    dates, close = historic.get_hist_data(table_name=table)
+    return render_template('chart.html', data=close, labels=dates, table_name=table, title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
 
 @app.route('/favicon.ico')
 def favicon():
