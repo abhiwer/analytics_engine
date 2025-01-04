@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, request
 from datetime import datetime, timedelta
 import csv
+import json
 
 bp = Blueprint('utils', __name__)
 
@@ -17,10 +18,12 @@ def get_dates():
 
 @bp.route('/get_currencies')
 def get_currencies():
-    currencies = []
-    with open('currency_list/us.csv', newline='') as csvfile:
-        reader = csv.reader(csvfile)
-        for row in reader:
-            currencies.append(row[0])
-    return jsonify(currencies=currencies)
+    try:
+        with open('currency_list/us.csv', 'r') as file:
+            currencies = [line.strip() for line in file]
+        return jsonify({'currencies': currencies})
+    except FileNotFoundError:
+        return jsonify({'error': 'File not found'}), 404
+    except json.JSONDecodeError as e:
+        return jsonify({'error': f'JSON decode error: {e}'}), 400
 

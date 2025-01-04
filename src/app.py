@@ -4,13 +4,13 @@ import os
 app = Flask(__name__)
 
 # Import routes and functions
-import historic
+import historic_old
 import live
 import onlylive
 import utils
 
 # Register blueprints or routes
-app.register_blueprint(historic.bp)
+app.register_blueprint(historic_old.bp)
 app.register_blueprint(live.bp)
 app.register_blueprint(onlylive.bp)
 app.register_blueprint(utils.bp)
@@ -18,7 +18,7 @@ app.register_blueprint(utils.bp)
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "GET":
-        dates, close = historic.get_hist_data(table_name='BTC_GBP')
+        dates, close = historic_old.get_hist_data(table_name='BTC_GBP')
         return render_template('chart.html', data=close, labels=dates, table_name='BTC_GBP', title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
     elif request.method == "POST":
         currency = request.form.get('currency')
@@ -27,7 +27,7 @@ def index():
 @app.route("/<currency>", methods=["GET"])
 def currency_data(currency):
     table = currency.replace('-', '_')
-    dates, close = historic.get_hist_data(table_name=table)
+    dates, close = historic_old.get_hist_data(table_name=table)
     return render_template('chart.html', data=close, labels=dates, table_name=table, title='Historic Data', header='Historic Data Chart', form_action='/', currencies=utils.get_currencies().json['currencies'])
 
 @app.route('/favicon.ico')
