@@ -23,3 +23,16 @@ cache/
 *.cache
 cache__/
 *.cache/*
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
+*.tmp
+*.env
+*.local
+*.bak
+*.pid
+*.egg-info/
+frontend/.env
+frontend/.env.*
