@@ -1,0 +1,5 @@
+CMP
+GAU
+GRO
+LEU
+UUUU

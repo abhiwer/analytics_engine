@@ -1,0 +1,25 @@
+.historic-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.historic-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.historic-controls .filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.historic-controls .filter-field label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+}

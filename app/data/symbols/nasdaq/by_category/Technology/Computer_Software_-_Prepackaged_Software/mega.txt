@@ -1,0 +1,5 @@
+CRM
+MSFT
+NOW
+ORCL
+SAP

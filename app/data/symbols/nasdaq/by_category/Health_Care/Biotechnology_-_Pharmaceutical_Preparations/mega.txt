@@ -1,0 +1,7 @@
+ABBV
+AZN
+JNJ
+LLY
+MRK
+NVO
+NVS

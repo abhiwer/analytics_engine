@@ -1,72 +1,36 @@
 # Stock Historic Data
 
-This project is designed to fetch and store historic and live stock data using the Yahoo Finance API. The data is stored in SQLite databases and can be accessed via a Flask web application.
+This project fetches, stores, and visualizes historic and live stock data using Yahoo Finance. The backend is FastAPI with PostgreSQL, and the frontend is a Vite + React app.
 
-## Functionality
+## UI Routes
 
-For a detailed walkthrough of the project's functionality, you can watch the following YouTube video:
+- `/` Historic data
+- `/live` Live prices
+- `/realtime` Realtime view
+- `/by-category` Aggregated category charts (nasdaq_*_agg3y views)
+- `/by-marketcap` Aggregated market cap charts
+- `/by-sector` Aggregated sector charts
+- `/by-industry` Aggregated industry charts
+- `/admin` Admin tools
 
-[![Stock Historic Data Functionality](https://img.youtube.com/vi/4hRqNl2Iyz8/0.jpg)](https://www.youtube.com/watch?v=4hRqNl2Iyz8)
+## API Highlights
 
-### Route: /
-- Stock Historic Data Visualization Chart
-- Data from Historic Database
+- Historic: `GET /api/historic/data?symbol=...`
+- Live: `GET /api/live/price/{symbol}`, `GET /api/live/quote/{symbol}`
+- By Category: `GET /api/by-category/agg3y/views`, `GET /api/by-category/agg3y/summary`
+- By Market Cap: `GET /api/by-marketcap/buckets`, `GET /api/by-marketcap/summary`
+- By Sector: `GET /api/by-sector/sectors`, `GET /api/by-sector/summary`
+- By Industry: `GET /api/by-industry/industries`, `GET /api/by-industry/summary`
 
-![Historic Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/src/images/HistoricDataChart.png?raw=true)
+## Aggregate Tables (Precomputed)
 
-### Route: /live
-- Stock Live Data Visualization and sending data to live_database
+These scripts build precomputed aggregate tables for faster summary charts:
 
-![Live Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/src/images/LiveDataChart.png?raw=true)
+- Market cap: `python scripts/build_marketcap_agg_tables.py`
+- Sector: `python scripts/build_sector_agg_tables.py`
+- Industry: `python scripts/build_industry_agg_tables.py`
 
-### Route: /onlylive
-- Only Tick per second Data for Data Visualization 
+## Notes
 
-![Only Live Data Chart](https://github.com/abhiwer/stock_historic_data/blob/main/src/images/OnlyDataLive.png?raw=true)
-
-## Installation
-
-1. Clone the repository:
-    ```sh
-    git clone https://github.com/abhiwer/stock_historic_data.git
-    cd stock_historic_data
-    ```
-
-2. Create and activate a virtual environment:
-    ```sh
-    python -m venv env
-    source env/bin/activate  # On Windows use `env\Scripts\activate`
-    ```
-
-3. Install the dependencies:
-    ```sh
-    pip install -r requirements.txt
-    ```
-
-## Usage
-
-1. Run the application:
-    ```sh
-    flask run
-    ```
-
-2. Open your browser and navigate to:
-    - `http://127.0.0.1:5000/` for Stock Historic Data Visualization Chart
-    - `http://127.0.0.1:5000/live` for Stock Live Data Visualization
-    - `http://127.0.0.1:5000/onlylive` for Only Tick per second Data Visualization
-
-## Endpoints
-
-- `/`: Main page to view historic data.
-- `/live`: Page to view live data.
-- `/onlylive`: Page to view only live data.
-- `/get_dates`: API to get a range of dates.
-- `/get_currencies`: API to get the list of supported currencies.
-- `/get_updatetheliveDB`: API to update the live database.
-- `/get_updatethehistoricDB`: API to update the historic database.
-
-## License
-
-This project is licensed under the MIT License.
-
-![Alt text](https://github.com/abhiwer/stock_historic_data/blob/main/src/images/OnlyDataLive.png?raw=true)
+- The UI reads from the FastAPI backend on `http://localhost:5000`.
+- Historic symbol tables are stored as `hist_<symbol>` (e.g., `hist_aapl`).

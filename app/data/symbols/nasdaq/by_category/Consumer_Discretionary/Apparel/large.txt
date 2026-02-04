@@ -1,0 +1,5 @@
+AS
+CTAS
+LULU
+RL
+TPR

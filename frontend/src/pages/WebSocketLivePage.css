@@ -1,0 +1,304 @@
+.websocket-live-page {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  margin: 0 0 8px 0;
+  color: #1f2937;
+}
+
+.page-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+/* Connection Status */
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-connected .status-dot {
+  background: #10b981;
+}
+
+.status-connecting .status-dot {
+  background: #f59e0b;
+}
+
+.status-error .status-dot {
+  background: #ef4444;
+}
+
+.status-disconnected .status-dot {
+  background: #9ca3af;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.status-text {
+  font-weight: 500;
+  color: #374151;
+}
+
+.connection-id {
+  font-size: 12px;
+  color: #9ca3af;
+  font-family: monospace;
+}
+
+.connection-controls {
+  margin-left: auto;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-connect {
+  background: #10b981;
+  color: white;
+}
+
+.btn-connect:hover {
+  background: #059669;
+}
+
+.btn-disconnect {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-disconnect:hover {
+  background: #dc2626;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.symbol-selector {
+  max-width: 300px;
+}
+
+.selected-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.symbol-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #e0e7ff;
+  color: #4338ca;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #6366f1;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.remove-btn:hover {
+  color: #ef4444;
+}
+
+/* Subscription Info */
+.subscription-info {
+  padding: 8px 12px;
+  background: #f0fdf4;
+  border-radius: 6px;
+  color: #166534;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Prices Table */
+.prices-container {
+  margin-bottom: 24px;
+}
+
+.prices-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.prices-table th {
+  background: #f9fafb;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.prices-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.price-row {
+  transition: background-color 0.3s;
+}
+
+.price-row:hover {
+  background: #f9fafb;
+}
+
+.symbol-cell {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.price-cell {
+  font-family: monospace;
+  font-size: 15px;
+  color: #1f2937;
+}
+
+.change-cell {
+  font-family: monospace;
+  font-weight: 500;
+}
+
+.change-cell.positive {
+  color: #10b981;
+}
+
+.change-cell.negative {
+  color: #ef4444;
+}
+
+.bid-cell,
+.ask-cell {
+  font-family: monospace;
+  color: #6b7280;
+}
+
+.timestamp-cell {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* No Data */
+.no-data {
+  text-align: center;
+  padding: 48px 24px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.no-data p {
+  margin: 0 0 8px 0;
+  color: #374151;
+}
+
+.no-data .hint {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* Stats */
+.ws-stats {
+  display: flex;
+  gap: 24px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.stat {
+  display: flex;
+  gap: 8px;
+}
+
+.stat-label {
+  color: #6b7280;
+}
+
+.stat-value {
+  font-weight: 500;
+  color: #374151;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .connection-status {
+    flex-wrap: wrap;
+  }
+
+  .connection-controls {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 12px;
+  }
+
+  .prices-table {
+    font-size: 14px;
+  }
+
+  .prices-table th,
+  .prices-table td {
+    padding: 8px 12px;
+  }
+
+  .ws-stats {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

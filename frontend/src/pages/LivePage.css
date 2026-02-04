@@ -1,0 +1,35 @@
+.live-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.refresh-btn {
+  padding: 0.65rem 1.3rem;
+  background: linear-gradient(135deg, var(--accent) 0%, #22c55e 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 12px 25px rgba(15, 118, 110, 0.2);
+}
+
+.refresh-btn:hover {
+  background: linear-gradient(135deg, var(--accent-strong) 0%, #16a34a 100%);
+}
+
+.refresh-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .refresh-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

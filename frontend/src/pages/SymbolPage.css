@@ -1,0 +1,252 @@
+.symbol-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.symbol-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.symbol-header h2 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.8rem;
+}
+
+.symbol-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.symbol-search {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.symbol-search input {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-size: 0.95rem;
+  color: var(--ink);
+  min-width: 220px;
+}
+
+.symbol-search button {
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.symbol-search button:hover {
+  filter: brightness(0.95);
+}
+
+.symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.symbol-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.symbol-controls .filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.symbol-controls .filter-field label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.symbol-controls .range-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.symbol-controls .range-tabs button {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--muted);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.symbol-controls .range-tabs button.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.symbol-controls .range-tabs button:hover {
+  border-color: rgba(15, 118, 110, 0.4);
+}
+
+.symbol-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  padding: 1.25rem;
+}
+
+.symbol-card h3 {
+  margin: 0 0 0.85rem 0;
+  font-size: 1.1rem;
+}
+
+.symbol-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.symbol-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.symbol-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.badge-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.badge-item span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.badge-item strong {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+}
+
+.snapshot-grid span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.snapshot-grid strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.peer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.peer-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  padding: 1.1rem;
+}
+
+.peer-card h3 {
+  margin: 0 0 0.85rem 0;
+  font-size: 1rem;
+}
+
+.peer-table {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.peer-row {
+  display: grid;
+  grid-template-columns: 0.8fr 0.6fr 1.6fr;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  align-items: center;
+}
+
+.peer-header {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.peer-symbol {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.peer-up {
+  color: #047857;
+  font-weight: 700;
+}
+
+.peer-down {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.peer-range {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.peer-empty {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

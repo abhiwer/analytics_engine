@@ -1,0 +1,7 @@
+AEM
+FNV
+GFI
+GOLD
+KGC
+NEM
+WPM

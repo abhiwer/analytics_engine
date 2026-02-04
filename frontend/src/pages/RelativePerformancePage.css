@@ -1,0 +1,141 @@
+.relative-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.relative-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.relative-header h2 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.8rem;
+}
+
+.relative-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.relative-search {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.relative-search input {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-size: 0.95rem;
+  color: var(--ink);
+  min-width: 220px;
+}
+
+.relative-search button {
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.relative-search button:hover {
+  filter: brightness(0.95);
+}
+
+.relative-controls .filter-field label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rolling-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.rolling-card {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.rolling-card span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.rolling-card strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.ranking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.ranking-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-soft);
+}
+
+.ranking-card h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+}
+
+.ranking-table {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ranking-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.ranking-symbol {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ranking-up {
+  color: #047857;
+  font-weight: 700;
+}
+
+.ranking-down {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.ranking-empty {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

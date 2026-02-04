@@ -1,0 +1,112 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(249, 115, 22, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(15, 118, 110, 0.12), transparent 40%),
+    linear-gradient(160deg, #f7f3ee 0%, #eef4f7 55%, #f7efe6 100%);
+}
+
+.main-content {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.page-wide {
+  width: 100%;
+  max-width: 100%;
+}
+
+.page {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 2.25rem;
+  position: relative;
+  overflow: hidden;
+  animation: page-rise 0.6s ease;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.page-header {
+  margin-bottom: 2rem;
+  max-width: 720px;
+}
+
+.page-header h2 {
+  margin: 0 0 0.4rem 0;
+  font-size: 2.1rem;
+  color: var(--ink);
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.chart-container {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+
+.chart-container:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.no-data {
+  text-align: center;
+  padding: 2.75rem;
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  border: 1px dashed rgba(15, 23, 42, 0.15);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .page {
+    padding: 1.75rem;
+  }
+}
