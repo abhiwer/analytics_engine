@@ -125,3 +125,51 @@ class RelativePerformanceService:
             "top": top,
             "bottom": bottom
         }
+
+    def get_best_worst(self, group: str, value: str, window: str = "1D", limit: int = 10) -> Dict:
+        """Get best and worst performers for a group within a time window."""
+        window_days = {
+            "1D": 1,
+            "1W": 7,
+            "1M": 30,
+            "3M": 90,
+            "6M": 180,
+            "1Y": 365,
+        }
+        days = window_days.get(window, 1)
+        start_date = datetime.utcnow() - timedelta(days=days)
+
+        if group == "sector":
+            symbols = SymbolMetadataManager.get_symbols_by_filter(sector=value)
+        elif group == "industry":
+            symbols = SymbolMetadataManager.get_symbols_by_filter(industry=value)
+        elif group == "marketcap":
+            symbols = SymbolMetadataManager.get_symbols_by_filter(market_cap_category=value)
+        else:
+            return {"status": "error", "message": "Unsupported group"}
+
+        rows = []
+        for symbol in symbols:
+            perf = SymbolService._get_symbol_return(self.db, symbol, start_date)
+            if not perf:
+                continue
+            rows.append({
+                "symbol": symbol,
+                "return_pct": perf["return_pct"],
+                "start_price": perf.get("start_price"),
+                "end_price": perf.get("end_price"),
+            })
+
+        rows.sort(key=lambda r: r["return_pct"], reverse=True)
+        best = rows[:limit]
+        worst = sorted(rows, key=lambda r: r["return_pct"])[:limit] if rows else []
+
+        return {
+            "group": group,
+            "value": value,
+            "window": window,
+            "days": days,
+            "total_symbols": len(rows),
+            "best": best,
+            "worst": worst
+        }

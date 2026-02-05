@@ -1,0 +1,153 @@
+.macro-trends-page {
+  padding: 24px;
+}
+
+.macro-header {
+  margin-bottom: 24px;
+}
+
+.macro-header h2 {
+  margin: 0 0 8px 0;
+  color: #111827;
+}
+
+.macro-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.macro-controls {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.macro-controls .filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.macro-controls label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+.macro-controls select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  font-size: 0.875rem;
+  min-width: 150px;
+}
+
+.range-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.range-tabs button {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  background: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.15s;
+}
+
+.range-tabs button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.range-tabs button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.range-tabs button.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.range-tabs button:hover:not(.active) {
+  background: #f3f4f6;
+}
+
+.macro-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 4px solid transparent;
+}
+
+.metric-card.up {
+  border-left-color: #10b981;
+}
+
+.metric-card.down {
+  border-left-color: #ef4444;
+}
+
+.metric-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.metric-card.up .metric-value {
+  color: #059669;
+}
+
+.metric-card.down .metric-value {
+  color: #dc2626;
+}
+
+.metric-period {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.chart-section {
+  margin-bottom: 32px;
+}
+
+.chart-section h3 {
+  margin: 0 0 16px 0;
+  color: #111827;
+  font-size: 1.125rem;
+}
+
+.chart-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.no-data {
+  text-align: center;
+  padding: 48px;
+  background: #f9fafb;
+  border-radius: 12px;
+  color: #6b7280;
+}

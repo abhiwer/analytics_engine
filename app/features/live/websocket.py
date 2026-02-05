@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 from fastapi import WebSocket, WebSocketDisconnect
 import json
 
+from app.core.symbols import to_db_symbol
+
 logger = logging.getLogger(__name__)
 
 
@@ -117,7 +119,7 @@ class WebSocketManager:
             conn_info = self._connections[connection_id]
 
             for symbol in symbols:
-                symbol_upper = symbol.upper().replace('-', '_')
+                symbol_upper = to_db_symbol(symbol)
                 conn_info.subscribed_symbols.add(symbol_upper)
 
                 if symbol_upper not in self._symbol_subscribers:
@@ -141,7 +143,7 @@ class WebSocketManager:
             conn_info = self._connections[connection_id]
 
             for symbol in symbols:
-                symbol_upper = symbol.upper().replace('-', '_')
+                symbol_upper = to_db_symbol(symbol)
                 conn_info.subscribed_symbols.discard(symbol_upper)
 
                 if symbol_upper in self._symbol_subscribers:
@@ -162,7 +164,7 @@ class WebSocketManager:
         Returns:
             Dict with broadcast results
         """
-        symbol_upper = symbol.upper().replace('-', '_')
+        symbol_upper = to_db_symbol(symbol)
         result = {"symbol": symbol_upper, "sent": 0, "failed": 0, "errors": []}
 
         async with self._lock:
@@ -247,7 +249,7 @@ class WebSocketManager:
 
     def get_subscriber_count(self, symbol: str) -> int:
         """Get the number of subscribers for a symbol."""
-        symbol_upper = symbol.upper().replace('-', '_')
+        symbol_upper = to_db_symbol(symbol)
         return len(self._symbol_subscribers.get(symbol_upper, set()))
 
     def get_connection_count(self) -> int:

@@ -20,6 +20,7 @@ export function useSector(type, params = null) {
       switch (type) {
         case 'sectors':
           response = await bySectorApi.getSectors();
+          response = response.sectors || response;
           break;
         case 'symbols':
           response = await bySectorApi.getSymbols(stableParams.sector);

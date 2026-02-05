@@ -1,0 +1,101 @@
+.heatmap {
+  width: 100%;
+}
+
+.heatmap-title {
+  margin-bottom: 1rem;
+  color: #111827;
+  font-size: 1.25rem;
+}
+
+.heatmap-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.heatmap-cell {
+  padding: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-align: center;
+}
+
+.heatmap-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.heatmap-cell:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.heatmap-cell-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heatmap-cell-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.heatmap-cell-meta {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.heatmap-cell-ratio {
+  margin-left: 4px;
+}
+
+/* Color classes */
+.heatmap-cell.strong-up {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: white;
+}
+
+.heatmap-cell.up {
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: white;
+}
+
+.heatmap-cell.slight-up {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.heatmap-cell.neutral {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.heatmap-cell.slight-down {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.heatmap-cell.down {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  color: white;
+}
+
+.heatmap-cell.strong-down {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+}

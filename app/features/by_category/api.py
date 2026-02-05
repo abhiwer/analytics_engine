@@ -7,7 +7,7 @@ from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.database.connection import engine
+from app.database.connection import get_db
 from app.features.by_category.services import ByCategoryService
 from app.features.by_category.schema import (
     SectorResponse,
@@ -25,17 +25,6 @@ router = APIRouter(
     tags=["By Category/Sector"],
     responses={404: {"description": "Not found"}}
 )
-
-
-def get_db():
-    """Get database session dependency."""
-    from sqlalchemy.orm import sessionmaker
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.post("/initialize")

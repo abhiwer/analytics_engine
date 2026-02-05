@@ -1,0 +1,192 @@
+.leaderboards-page {
+  padding: 24px;
+}
+
+.leaderboards-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.leaderboards-header h2 {
+  margin: 0 0 8px 0;
+  color: #111827;
+}
+
+.leaderboards-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.refresh-button {
+  padding: 8px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.refresh-button:hover {
+  background: #1d4ed8;
+}
+
+.leaderboards-controls {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.leaderboards-controls .filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leaderboards-controls label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+.leaderboards-controls select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  font-size: 0.875rem;
+  min-width: 150px;
+}
+
+.range-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.range-tabs button {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  background: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.15s;
+}
+
+.range-tabs button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.range-tabs button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.range-tabs button.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.range-tabs button:hover:not(.active) {
+  background: #f3f4f6;
+}
+
+.heatmap-section {
+  margin-bottom: 32px;
+}
+
+.leaderboards-detail {
+  margin-top: 32px;
+}
+
+.leaderboards-detail h3 {
+  margin: 0 0 16px 0;
+  color: #111827;
+}
+
+.leaderboards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.leaderboard-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.leaderboard-card h4 {
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.leaderboard-card.best h4 {
+  color: #059669;
+  border-color: #10b981;
+}
+
+.leaderboard-card.worst h4 {
+  color: #dc2626;
+  border-color: #ef4444;
+}
+
+.leaderboard-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 100px 80px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.leaderboard-row:last-child {
+  border-bottom: none;
+}
+
+.leaderboard-rank {
+  font-weight: 600;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.leaderboard-symbol {
+  font-weight: 600;
+  color: #111827;
+}
+
+.leaderboard-price {
+  text-align: right;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.leaderboard-change {
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.leaderboard-change.up {
+  color: #059669;
+}
+
+.leaderboard-change.down {
+  color: #dc2626;
+}
+
+.leaderboard-empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px;
+}

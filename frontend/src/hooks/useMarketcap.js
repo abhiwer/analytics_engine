@@ -20,6 +20,7 @@ export function useMarketcap(type, params = null) {
       switch (type) {
         case 'buckets':
           response = await byMarketcapApi.getBuckets();
+          response = response.buckets || response;
           break;
         case 'symbols':
           response = await byMarketcapApi.getSymbols(stableParams.bucket);

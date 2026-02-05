@@ -10,6 +10,9 @@ export { useSector } from './useSector';
 export { useIndustry } from './useIndustry';
 export { useSymbolOverview } from './useSymbolOverview';
 export { useRelativePerformance } from './useRelativePerformance';
+export { useLeaderboards } from './useLeaderboards';
+export { useCorrelation } from './useCorrelation';
+export { useAlerts } from './useAlerts';
 
 // WebSocket Hooks - Real-time data
 export { useWebSocket, ConnectionState } from './useWebSocket';

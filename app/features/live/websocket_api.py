@@ -6,11 +6,12 @@ import asyncio
 import logging
 from typing import Optional
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Depends, Query
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session
 
-from app.database.connection import engine
+from app.database.connection import get_db, SessionLocal
 from app.features.live.websocket import ws_manager
 from app.features.live.services import LiveDataService
+from app.core.symbols import to_yahoo_symbol
 
 logger = logging.getLogger(__name__)
 
@@ -24,16 +25,6 @@ _price_broadcaster_task: Optional[asyncio.Task] = None
 _broadcaster_running = False
 
 
-def get_db():
-    """Get database session dependency."""
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
 async def price_broadcaster(interval_seconds: int = 5):
     """
     Background task that fetches and broadcasts live prices.
@@ -45,8 +36,6 @@ async def price_broadcaster(interval_seconds: int = 5):
     _broadcaster_running = True
 
     logger.info(f"Price broadcaster started (interval: {interval_seconds}s)")
-
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
     while _broadcaster_running:
         try:
@@ -65,7 +54,7 @@ async def price_broadcaster(interval_seconds: int = 5):
                     for symbol in symbols:
                         try:
                             # Convert back to Yahoo format for API call
-                            yahoo_symbol = symbol.replace('_', '-')
+                            yahoo_symbol = to_yahoo_symbol(symbol)
                             price_data = service.fetch_live_price(yahoo_symbol, use_cache=False)
 
                             if price_data:

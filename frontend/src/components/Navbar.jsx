@@ -59,6 +59,31 @@ function Navbar() {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/leaderboards" className={({ isActive }) => isActive ? 'active' : ''}>
+            Leaderboards
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/correlation" className={({ isActive }) => isActive ? 'active' : ''}>
+            Correlation
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/macro-trends" className={({ isActive }) => isActive ? 'active' : ''}>
+            Macro Trends
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/news" className={({ isActive }) => isActive ? 'active' : ''}>
+            News
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/alerts" className={({ isActive }) => isActive ? 'active' : ''}>
+            Alerts
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/admin" className={({ isActive }) => isActive ? 'active' : ''}>
             ⚙️ Admin
           </NavLink>

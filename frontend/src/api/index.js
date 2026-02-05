@@ -10,6 +10,8 @@ export { byIndustryApi } from './byIndustry';
 export { symbolApi } from './symbol';
 export { relativePerformanceApi } from './relativePerformance';
 export { utilsApi } from './utils';
+export { leaderboardsApi } from './leaderboards';
+export { correlationApi } from './correlation';
 
 // Import and re-export for convenience
 import historicApi from './historic';
@@ -22,6 +24,8 @@ import byIndustryApi from './byIndustry';
 import symbolApi from './symbol';
 import relativePerformanceApi from './relativePerformance';
 import utilsApi from './utils';
+import leaderboardsApi from './leaderboards';
+import correlationApi from './correlation';
 
 /**
  * Main API Service Object
@@ -38,6 +42,8 @@ export const apiService = {
   symbol: symbolApi,
   relativePerformance: relativePerformanceApi,
   utils: utilsApi,
+  leaderboards: leaderboardsApi,
+  correlation: correlationApi,
 };
 
 export default apiService;

@@ -20,6 +20,7 @@ export function useIndustry(type, params = null) {
       switch (type) {
         case 'industries':
           response = await byIndustryApi.getIndustries();
+          response = response.industries || response;
           break;
         case 'symbols':
           response = await byIndustryApi.getSymbols(stableParams.industry);

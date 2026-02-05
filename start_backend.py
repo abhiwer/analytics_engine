@@ -35,11 +35,24 @@ def main():
     # Step 1: Check Python version
     print(f"✅ Python version: {sys.version.split()[0]}")
 
-    # Step 2: Check PostgreSQL connection
+    # Step 2: Load and validate settings
+    print("\n📊 Loading configuration...")
+    try:
+        from app.config import settings
+    except Exception as e:
+        print(f"❌ Configuration error: {e}")
+        print("\n⚠️  Make sure you have a .env file with required settings:")
+        print("   1. Copy .env.example to .env")
+        print("   2. Set DB_USER and DB_PASSWORD in .env")
+        print("\n   Example:")
+        print("   cp .env.example .env")
+        print("   # Then edit .env with your database credentials")
+        return False
+
+    # Step 3: Check PostgreSQL connection
     print("\n📊 Checking PostgreSQL connection...")
     try:
         import psycopg2
-        from app.config import settings
 
         conn = psycopg2.connect(
             host=settings.DB_HOST,
@@ -49,7 +62,7 @@ def main():
             password=settings.DB_PASSWORD
         )
         conn.close()
-        print(f"✅ PostgreSQL connected: {settings.DATABASE_URL}")
+        print(f"✅ PostgreSQL connected: {settings.DB_HOST}:{settings.DB_PORT}/{settings.DB_NAME}")
     except Exception as e:
         print(f"❌ PostgreSQL connection failed: {e}")
         print("\n⚠️  Make sure PostgreSQL is running with these credentials:")
@@ -58,7 +71,7 @@ def main():
         print(f"   User: {settings.DB_USER}")
         return False
 
-    # Step 3: Install/update dependencies
+    # Step 4: Install/update dependencies
     if "--skip-deps" not in sys.argv:
         if not run_command(
             [sys.executable, "-m", "pip", "install", "-r", "requirements.txt"],
@@ -66,7 +79,7 @@ def main():
         ):
             print("⚠️  Warning: Some dependencies may not have been installed")
 
-    # Step 4: Initialize database
+    # Step 5: Initialize database
     if "--skip-db" not in sys.argv:
         if not run_command(
             [sys.executable, "-m", "app.database.init_db", "init"],
@@ -75,11 +88,11 @@ def main():
             print("❌ Database initialization failed")
             return False
 
-    # Step 5: Show database info
+    # Step 6: Show database info
     print("\n📋 Database tables created:")
     os.system(f"{sys.executable} -m app.database.init_db info 2>/dev/null || echo '   (Tables info unavailable)'")
 
-    # Step 6: Start the server
+    # Step 7: Start the server
     print("\n" + "="*60)
     print("🚀 Starting FastAPI server...")
     print("="*60)

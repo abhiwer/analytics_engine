@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from yfinance_api import YFinanceClient
 from app.features.live.repository import LiveRepository
+from app.core.symbols import to_db_symbol, to_yahoo_symbol
 
 logger = logging.getLogger(__name__)
 
@@ -29,12 +30,12 @@ class LiveDataService:
     @staticmethod
     def _to_db_symbol(symbol: str) -> str:
         """Normalize symbol for database storage."""
-        return symbol.strip().upper().replace('-', '_')
+        return to_db_symbol(symbol)
 
     @staticmethod
     def _to_yahoo_symbol(symbol: str) -> str:
         """Normalize symbol for Yahoo Finance queries."""
-        return symbol.strip().upper().replace('_', '-')
+        return to_yahoo_symbol(symbol)
 
     def validate_price_data(self, symbol: str, price: float,
                            bid: Optional[float] = None,
@@ -369,3 +370,259 @@ class LiveDataService:
         except Exception as e:
             logger.error(f"Error getting status: {e}")
             return {'status': 'error', 'error': str(e)}
+
+    def get_heatmap_data(self, group_by: str = "sector") -> Dict:
+        """
+        Get heatmap data grouped by sector or industry.
+
+        Returns:
+            Dictionary with groups, each containing avg change and symbol details
+        """
+        from app.database.table_manager import SymbolMetadataManager
+
+        try:
+            # Get all groups (sectors or industries)
+            if group_by == "sector":
+                groups = SymbolMetadataManager.get_all_sectors()
+            elif group_by == "industry":
+                groups = SymbolMetadataManager.get_all_industries()
+            else:
+                return {"status": "error", "message": "Invalid group_by. Use 'sector' or 'industry'"}
+
+            result = {
+                "group_by": group_by,
+                "groups": [],
+                "timestamp": datetime.utcnow()
+            }
+
+            for group_name in groups:
+                if not group_name:
+                    continue
+
+                # Get symbols in this group
+                if group_by == "sector":
+                    symbols = SymbolMetadataManager.get_symbols_by_filter(sector=group_name)
+                else:
+                    symbols = SymbolMetadataManager.get_symbols_by_filter(industry=group_name)
+
+                if not symbols:
+                    continue
+
+                # Get live prices for symbols
+                live_prices = self.repo.get_multiple_live_prices(symbols)
+
+                group_data = {
+                    "name": group_name,
+                    "symbol_count": len(symbols),
+                    "symbols": [],
+                    "avg_change_pct": None,
+                    "positive_count": 0,
+                    "negative_count": 0
+                }
+
+                changes = []
+                for price in live_prices:
+                    change_pct = float(price.change_percent) if price.change_percent else 0
+                    changes.append(change_pct)
+
+                    symbol_data = {
+                        "symbol": price.symbol,
+                        "price": float(price.price) if price.price else None,
+                        "change_pct": change_pct
+                    }
+                    group_data["symbols"].append(symbol_data)
+
+                    if change_pct > 0:
+                        group_data["positive_count"] += 1
+                    elif change_pct < 0:
+                        group_data["negative_count"] += 1
+
+                if changes:
+                    group_data["avg_change_pct"] = sum(changes) / len(changes)
+                    # Sort symbols by change_pct descending
+                    group_data["symbols"].sort(key=lambda x: x["change_pct"] or 0, reverse=True)
+
+                result["groups"].append(group_data)
+
+            # Sort groups by avg_change_pct descending
+            result["groups"].sort(key=lambda x: x["avg_change_pct"] or 0, reverse=True)
+
+            return result
+
+        except Exception as e:
+            logger.error(f"Error getting heatmap data: {e}")
+            return {"status": "error", "message": str(e)}
+
+    def get_price_deviations(self, group: str, value: str, threshold_pct: float = 5.0) -> Dict:
+        """
+        Find symbols with price changes deviating from group average.
+
+        Args:
+            group: 'sector', 'industry', or 'marketcap'
+            value: The group value (e.g., 'Technology')
+            threshold_pct: Deviation threshold percentage
+
+        Returns:
+            Dictionary with deviating symbols and their delta from group average
+        """
+        from app.database.table_manager import SymbolMetadataManager
+
+        try:
+            # Get symbols in the group
+            if group == "sector":
+                symbols = SymbolMetadataManager.get_symbols_by_filter(sector=value)
+            elif group == "industry":
+                symbols = SymbolMetadataManager.get_symbols_by_filter(industry=value)
+            elif group == "marketcap":
+                symbols = SymbolMetadataManager.get_symbols_by_filter(market_cap_category=value)
+            else:
+                return {"status": "error", "message": "Invalid group. Use 'sector', 'industry', or 'marketcap'"}
+
+            if not symbols:
+                return {"status": "error", "message": f"No symbols found for {group}={value}"}
+
+            # Get live prices
+            live_prices = self.repo.get_multiple_live_prices(symbols)
+
+            if not live_prices:
+                return {"status": "error", "message": "No live price data available"}
+
+            # Calculate changes
+            changes = []
+            symbol_changes = {}
+            for price in live_prices:
+                change_pct = float(price.change_percent) if price.change_percent else 0
+                changes.append(change_pct)
+                symbol_changes[price.symbol] = {
+                    "symbol": price.symbol,
+                    "price": float(price.price) if price.price else None,
+                    "change_pct": change_pct,
+                    "volume": price.volume
+                }
+
+            if not changes:
+                return {"status": "error", "message": "No price change data available"}
+
+            # Calculate group average
+            group_avg = sum(changes) / len(changes)
+
+            # Find deviations
+            deviations = []
+            for symbol, data in symbol_changes.items():
+                delta = data["change_pct"] - group_avg
+                if abs(delta) >= threshold_pct:
+                    deviations.append({
+                        "symbol": symbol,
+                        "price": data["price"],
+                        "change_pct": data["change_pct"],
+                        "group_avg_pct": group_avg,
+                        "delta_pct": delta,
+                        "deviation_type": "outperforming" if delta > 0 else "underperforming"
+                    })
+
+            # Sort by absolute delta descending
+            deviations.sort(key=lambda x: abs(x["delta_pct"]), reverse=True)
+
+            return {
+                "group": group,
+                "value": value,
+                "threshold_pct": threshold_pct,
+                "group_avg_pct": group_avg,
+                "total_symbols": len(symbols),
+                "symbols_with_data": len(changes),
+                "deviations_count": len(deviations),
+                "deviations": deviations,
+                "timestamp": datetime.utcnow()
+            }
+
+        except Exception as e:
+            logger.error(f"Error getting price deviations: {e}")
+            return {"status": "error", "message": str(e)}
+
+    def get_volume_spikes(self, group: str, value: str, threshold_multiplier: float = 2.0) -> Dict:
+        """
+        Find symbols with volume spikes compared to average.
+
+        Args:
+            group: 'sector', 'industry', or 'marketcap'
+            value: The group value
+            threshold_multiplier: Volume must be > threshold * average to be a spike
+
+        Returns:
+            Dictionary with symbols showing volume spikes
+        """
+        from app.database.table_manager import SymbolMetadataManager
+
+        try:
+            # Get symbols in the group
+            if group == "sector":
+                symbols = SymbolMetadataManager.get_symbols_by_filter(sector=value)
+            elif group == "industry":
+                symbols = SymbolMetadataManager.get_symbols_by_filter(industry=value)
+            elif group == "marketcap":
+                symbols = SymbolMetadataManager.get_symbols_by_filter(market_cap_category=value)
+            else:
+                return {"status": "error", "message": "Invalid group. Use 'sector', 'industry', or 'marketcap'"}
+
+            if not symbols:
+                return {"status": "error", "message": f"No symbols found for {group}={value}"}
+
+            # Get live prices with volume data
+            live_prices = self.repo.get_multiple_live_prices(symbols)
+
+            if not live_prices:
+                return {"status": "error", "message": "No live price data available"}
+
+            # Collect volume data
+            volumes = []
+            symbol_volumes = {}
+            for price in live_prices:
+                volume = price.volume if price.volume else 0
+                if volume > 0:
+                    volumes.append(volume)
+                    symbol_volumes[price.symbol] = {
+                        "symbol": price.symbol,
+                        "price": float(price.price) if price.price else None,
+                        "change_pct": float(price.change_percent) if price.change_percent else 0,
+                        "volume": volume
+                    }
+
+            if not volumes:
+                return {"status": "error", "message": "No volume data available"}
+
+            # Calculate average volume for the group
+            avg_volume = sum(volumes) / len(volumes)
+
+            # Find volume spikes
+            spikes = []
+            for symbol, data in symbol_volumes.items():
+                if avg_volume > 0:
+                    volume_ratio = data["volume"] / avg_volume
+                    if volume_ratio >= threshold_multiplier:
+                        spikes.append({
+                            "symbol": symbol,
+                            "price": data["price"],
+                            "change_pct": data["change_pct"],
+                            "volume": data["volume"],
+                            "avg_volume": avg_volume,
+                            "volume_ratio": volume_ratio
+                        })
+
+            # Sort by volume ratio descending
+            spikes.sort(key=lambda x: x["volume_ratio"], reverse=True)
+
+            return {
+                "group": group,
+                "value": value,
+                "threshold_multiplier": threshold_multiplier,
+                "avg_volume": avg_volume,
+                "total_symbols": len(symbols),
+                "symbols_with_volume": len(volumes),
+                "spikes_count": len(spikes),
+                "spikes": spikes,
+                "timestamp": datetime.utcnow()
+            }
+
+        except Exception as e:
+            logger.error(f"Error getting volume spikes: {e}")
+            return {"status": "error", "message": str(e)}

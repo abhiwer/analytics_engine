@@ -1,0 +1,118 @@
+.correlation-matrix {
+  width: 100%;
+}
+
+.correlation-matrix-title {
+  margin-bottom: 1rem;
+  color: #111827;
+  font-size: 1.25rem;
+}
+
+.correlation-matrix-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.correlation-matrix-container {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.correlation-matrix-grid {
+  display: grid;
+  gap: 2px;
+  min-width: fit-content;
+}
+
+.correlation-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.correlation-cell.header {
+  background: #f9fafb;
+  color: #374151;
+  font-weight: 600;
+}
+
+.correlation-cell.corner {
+  background: white;
+}
+
+.correlation-cell.col-header {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  padding: 8px 4px;
+}
+
+.correlation-cell.row-header {
+  padding: 4px 8px;
+  justify-content: flex-end;
+}
+
+.correlation-cell.data {
+  min-height: 40px;
+  min-width: 50px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.correlation-cell.data:not(.diagonal):hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.correlation-cell.data:not(.diagonal):focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.correlation-cell.diagonal {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.symbol-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 70px;
+}
+
+.correlation-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.legend-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.legend-gradient {
+  width: 200px;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    rgb(255, 100, 100),
+    rgb(255, 200, 200),
+    rgb(243, 244, 246),
+    rgb(200, 255, 200),
+    rgb(100, 255, 100)
+  );
+}

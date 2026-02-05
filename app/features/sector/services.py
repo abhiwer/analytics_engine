@@ -116,3 +116,93 @@ class SectorService:
             "days": days,
             "overall": data
         }
+
+    def refresh_aggregates(self, sector: str, days: int = 7) -> Dict:
+        """
+        Incrementally refresh aggregate table for a sector.
+
+        Args:
+            sector: Sector name
+            days: Number of days to refresh (default 7 for recent data)
+
+        Returns:
+            Dictionary with refresh status and stats
+        """
+        from datetime import datetime
+
+        sector_key = re.sub(r"[^a-z0-9]+", "_", sector.lower()).strip("_")
+        agg_table = f"sector_{sector_key}_agg"
+
+        symbols = self.get_symbols(sector)
+        if not symbols:
+            return {"status": "error", "message": "No symbols found"}
+
+        # Check existing tables
+        table_names = []
+        for symbol in symbols:
+            table_name = TableManager.sanitize_table_name(symbol)
+            exists = self.db.execute(text("""
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM information_schema.tables
+                    WHERE table_schema = 'public'
+                      AND table_name = :table_name
+                )
+            """), {"table_name": table_name}).scalar()
+            if exists:
+                table_names.append(table_name)
+
+        if not table_names:
+            return {"status": "error", "message": "No data tables found"}
+
+        # Create aggregate table if it doesn't exist
+        self.db.execute(text(f"""
+            CREATE TABLE IF NOT EXISTS {agg_table} (
+                date DATE PRIMARY KEY,
+                avg_close NUMERIC(18, 6),
+                symbol_count INTEGER,
+                updated_at TIMESTAMP DEFAULT NOW()
+            )
+        """))
+        self.db.commit()
+
+        # Build union query for recent days
+        union_sql = " UNION ALL ".join([
+            f"SELECT date, close FROM {name}" for name in table_names
+        ])
+
+        # Compute aggregates for recent days
+        rows = self.db.execute(text(f"""
+            SELECT date::date AS date, AVG(close) AS avg_close, COUNT(*) AS symbol_count
+            FROM ({union_sql}) AS combined
+            WHERE date >= (CURRENT_DATE - (:days || ' days')::interval)
+            GROUP BY date::date
+            ORDER BY date::date
+        """), {"days": days}).fetchall()
+
+        # Upsert aggregates
+        rows_updated = 0
+        for row in rows:
+            self.db.execute(text(f"""
+                INSERT INTO {agg_table} (date, avg_close, symbol_count, updated_at)
+                VALUES (:date, :avg_close, :symbol_count, NOW())
+                ON CONFLICT (date)
+                DO UPDATE SET avg_close = :avg_close, symbol_count = :symbol_count, updated_at = NOW()
+            """), {
+                "date": row[0],
+                "avg_close": float(row[1]) if row[1] else None,
+                "symbol_count": row[2]
+            })
+            rows_updated += 1
+
+        self.db.commit()
+
+        return {
+            "status": "success",
+            "sector": sector,
+            "aggregate_table": agg_table,
+            "days_refreshed": days,
+            "rows_updated": rows_updated,
+            "symbols_used": len(table_names),
+            "timestamp": datetime.utcnow().isoformat()
+        }

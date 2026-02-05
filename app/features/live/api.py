@@ -7,7 +7,7 @@ from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.database.connection import engine
+from app.database.connection import get_db
 from app.features.live.services import LiveDataService
 from app.features.live.schema import (
     LivePriceResponse,
@@ -25,17 +25,6 @@ router = APIRouter(
     tags=["Live Data"],
     responses={404: {"description": "Not found"}}
 )
-
-
-def get_db():
-    """Get database session dependency."""
-    from sqlalchemy.orm import sessionmaker
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.get("/price/{symbol}", response_model=LivePriceResponse)
@@ -292,5 +281,90 @@ async def update_live_price(
         raise HTTPException(
             status_code=500,
             detail=f"Error updating price: {str(e)}"
+        )
+
+
+@router.get("/heatmap")
+async def get_live_heatmap(
+    group_by: str = Query("sector", description="Group by: sector or industry"),
+    db: Session = Depends(get_db)
+):
+    """
+    Get live heatmap data grouped by sector or industry.
+
+    Returns aggregated change percentages for each group with individual symbol data.
+    """
+    try:
+        service = LiveDataService(db)
+        result = service.get_heatmap_data(group_by)
+        return result
+
+    except Exception as e:
+        logger.error(f"Error getting heatmap data: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error retrieving heatmap data: {str(e)}"
+        )
+
+
+@router.get("/deviations")
+async def get_price_deviations(
+    group: str = Query(..., description="Group by: sector, industry, or marketcap"),
+    value: str = Query(..., description="Group value (e.g., Technology)"),
+    threshold_pct: float = Query(5.0, ge=0.1, le=50.0, description="Deviation threshold percentage"),
+    db: Session = Depends(get_db)
+):
+    """
+    Find symbols with price changes deviating from group average.
+
+    Returns symbols whose change % differs from the group average by more than the threshold.
+    """
+    try:
+        service = LiveDataService(db)
+        result = service.get_price_deviations(group, value, threshold_pct)
+
+        if result.get("status") == "error":
+            raise HTTPException(status_code=400, detail=result.get("message"))
+
+        return result
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting price deviations: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error retrieving deviations: {str(e)}"
+        )
+
+
+@router.get("/volume-spikes")
+async def get_volume_spikes(
+    group: str = Query(..., description="Group by: sector, industry, or marketcap"),
+    value: str = Query(..., description="Group value (e.g., Technology)"),
+    threshold_multiplier: float = Query(2.0, ge=1.1, le=10.0, description="Volume spike threshold (multiple of average)"),
+    db: Session = Depends(get_db)
+):
+    """
+    Find symbols with volume spikes compared to their historical average.
+
+    Returns symbols with current volume exceeding threshold * average volume.
+    """
+    try:
+        service = LiveDataService(db)
+        result = service.get_volume_spikes(group, value, threshold_multiplier)
+
+        if result.get("status") == "error":
+            raise HTTPException(status_code=400, detail=result.get("message"))
+
+        return result
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting volume spikes: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error retrieving volume spikes: {str(e)}"
         )
 

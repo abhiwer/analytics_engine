@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from yfinance_api import YFinanceClient
 from app.features.historic.repository import HistoricRepository
 from app.database import HistoricDataManager
+from app.core.symbols import to_db_symbol, to_yahoo_symbol
 
 logger = logging.getLogger(__name__)
 
@@ -28,12 +29,12 @@ class HistoricDataService:
     @staticmethod
     def _to_db_symbol(symbol: str) -> str:
         """Normalize symbol for database storage."""
-        return symbol.strip().upper().replace('-', '_')
+        return to_db_symbol(symbol)
 
     @staticmethod
     def _to_yahoo_symbol(symbol: str) -> str:
         """Normalize symbol for Yahoo Finance queries."""
-        return symbol.strip().upper().replace('_', '-')
+        return to_yahoo_symbol(symbol)
 
     def validate_ohlc(self, open_price: float, high: float, low: float, close: float) -> bool:
         """

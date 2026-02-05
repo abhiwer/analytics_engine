@@ -6,7 +6,7 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.database.connection import engine
+from app.database.connection import get_db
 from app.features.marketcap.services import MarketcapService
 
 logger = logging.getLogger(__name__)
@@ -16,17 +16,6 @@ router = APIRouter(
     tags=["By Marketcap"],
     responses={404: {"description": "Not found"}}
 )
-
-
-def get_db():
-    """Get database session dependency."""
-    from sqlalchemy.orm import sessionmaker
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.get("/buckets")

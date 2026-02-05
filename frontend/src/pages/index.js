@@ -9,3 +9,8 @@ export { default as BySectorPage } from './BySectorPage';
 export { default as ByIndustryPage } from './ByIndustryPage';
 export { default as SymbolPage } from './SymbolPage';
 export { default as RelativePerformancePage } from './RelativePerformancePage';
+export { default as NewsPage } from './NewsPage';
+export { default as LeaderboardsPage } from './LeaderboardsPage';
+export { default as CorrelationPage } from './CorrelationPage';
+export { default as MacroTrendsPage } from './MacroTrendsPage';
+export { default as AlertsPage } from './AlertsPage';

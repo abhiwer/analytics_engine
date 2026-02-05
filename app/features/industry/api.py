@@ -6,7 +6,7 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.database.connection import engine
+from app.database.connection import get_db
 from app.features.industry.services import IndustryService
 
 logger = logging.getLogger(__name__)
@@ -16,17 +16,6 @@ router = APIRouter(
     tags=["By Industry"],
     responses={404: {"description": "Not found"}}
 )
-
-
-def get_db():
-    """Get database session dependency."""
-    from sqlalchemy.orm import sessionmaker
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.get("/industries")
@@ -64,4 +53,28 @@ async def get_summary(
         raise
     except Exception as e:
         logger.error(f"Error getting industry summary: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/refresh-aggregates")
+async def refresh_industry_aggregates(
+    industry: str = Query(..., description="Industry name to refresh"),
+    days: int = Query(7, ge=1, le=365, description="Number of days to refresh"),
+    db: Session = Depends(get_db)
+):
+    """
+    Incrementally refresh aggregate table for an industry.
+
+    Updates precomputed aggregates with recent data for faster queries.
+    """
+    try:
+        service = IndustryService(db)
+        result = service.refresh_aggregates(industry, days=days)
+        if result.get("status") != "success":
+            raise HTTPException(status_code=400, detail=result.get("message", "Refresh failed"))
+        return result
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error refreshing industry aggregates: {e}")
         raise HTTPException(status_code=500, detail=str(e))

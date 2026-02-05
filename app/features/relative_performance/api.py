@@ -6,7 +6,7 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.database.connection import engine
+from app.database.connection import get_db
 from app.features.relative_performance.services import RelativePerformanceService
 
 logger = logging.getLogger(__name__)
@@ -16,17 +16,6 @@ router = APIRouter(
     tags=["Relative Performance"],
     responses={404: {"description": "Not found"}}
 )
-
-
-def get_db():
-    """Get database session dependency."""
-    from sqlalchemy.orm import sessionmaker
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 @router.get("/rolling")
@@ -84,4 +73,26 @@ async def get_outperformance(
         raise
     except Exception as e:
         logger.error(f"Error getting outperformance: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/best-worst")
+async def get_best_worst(
+    group: str = Query(..., description="sector, industry, or marketcap"),
+    value: str = Query(..., description="group value (e.g. Technology, Software, mega)"),
+    window: str = Query("1D", description="Time window: 1D, 1W, 1M, 3M, 6M, 1Y"),
+    limit: int = Query(10, ge=1, le=50),
+    db: Session = Depends(get_db)
+):
+    """Get best and worst performing symbols for a group within a time window."""
+    try:
+        service = RelativePerformanceService(db)
+        result = service.get_best_worst(group, value, window=window, limit=limit)
+        if result.get("status") == "error":
+            raise HTTPException(status_code=400, detail=result.get("message"))
+        return result
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting best/worst performers: {e}")
         raise HTTPException(status_code=500, detail=str(e))

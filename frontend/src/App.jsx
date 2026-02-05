@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components';
-import { HistoricPage, LivePage, RealtimePage, WebSocketLivePage, AdminPage, ByCategoryPage, ByMarketcapPage, BySectorPage, ByIndustryPage, SymbolPage, RelativePerformancePage } from './pages';
+import { HistoricPage, LivePage, RealtimePage, WebSocketLivePage, AdminPage, ByCategoryPage, ByMarketcapPage, BySectorPage, ByIndustryPage, SymbolPage, RelativePerformancePage, NewsPage, LeaderboardsPage, CorrelationPage, MacroTrendsPage, AlertsPage } from './pages';
 import './App.css';
 
 function App() {
@@ -21,6 +21,11 @@ function App() {
             <Route path="/by-industry" element={<ByIndustryPage />} />
             <Route path="/symbol" element={<SymbolPage />} />
             <Route path="/relative-performance" element={<RelativePerformancePage />} />
+            <Route path="/news" element={<NewsPage />} />
+            <Route path="/leaderboards" element={<LeaderboardsPage />} />
+            <Route path="/correlation" element={<CorrelationPage />} />
+            <Route path="/macro-trends" element={<MacroTrendsPage />} />
+            <Route path="/alerts" element={<AlertsPage />} />
           </Routes>
         </main>
       </div>

@@ -381,16 +381,34 @@ export default function SymbolPage() {
       {peers && (
         <div className="peer-grid">
           <div className="peer-card">
-            <h3>Sector Peers</h3>
-            <PeerTable rows={peers.sector || []} />
+            <h3>Sector Peers ({overview?.sector || 'N/A'})</h3>
+            <PeerTable
+              rows={peers.sector || []}
+              onSymbolClick={(sym) => {
+                setInput(sym);
+                setSymbol(sym);
+              }}
+            />
           </div>
           <div className="peer-card">
-            <h3>Industry Peers</h3>
-            <PeerTable rows={peers.industry || []} />
+            <h3>Industry Peers ({overview?.industry || 'N/A'})</h3>
+            <PeerTable
+              rows={peers.industry || []}
+              onSymbolClick={(sym) => {
+                setInput(sym);
+                setSymbol(sym);
+              }}
+            />
           </div>
           <div className="peer-card">
-            <h3>Market Cap Peers</h3>
-            <PeerTable rows={peers.marketcap || []} />
+            <h3>Market Cap Peers ({overview?.marketcap_bucket || 'N/A'})</h3>
+            <PeerTable
+              rows={peers.marketcap || []}
+              onSymbolClick={(sym) => {
+                setInput(sym);
+                setSymbol(sym);
+              }}
+            />
           </div>
         </div>
       )}
@@ -398,22 +416,68 @@ export default function SymbolPage() {
   );
 }
 
-function PeerTable({ rows }) {
+function PeerTable({ rows, onSymbolClick }) {
+  const [sortBy, setSortBy] = useState('return_pct');
+  const [sortOrder, setSortOrder] = useState('desc');
+
+  const sortedRows = useMemo(() => {
+    if (!rows.length) return [];
+    const sorted = [...rows].sort((a, b) => {
+      const aVal = a[sortBy] ?? 0;
+      const bVal = b[sortBy] ?? 0;
+      if (sortOrder === 'asc') return aVal - bVal;
+      return bVal - aVal;
+    });
+    return sorted;
+  }, [rows, sortBy, sortOrder]);
+
+  const toggleSort = (field) => {
+    if (sortBy === field) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortBy(field);
+      setSortOrder('desc');
+    }
+  };
+
   if (!rows.length) {
     return <p className="peer-empty">No peer data available.</p>;
   }
+
   return (
     <div className="peer-table">
       <div className="peer-row peer-header">
-        <span>Symbol</span>
-        <span>Return</span>
-        <span>Range</span>
+        <span
+          className="peer-header-cell sortable"
+          onClick={() => toggleSort('symbol')}
+          role="button"
+          tabIndex={0}
+        >
+          Symbol {sortBy === 'symbol' && (sortOrder === 'asc' ? '↑' : '↓')}
+        </span>
+        <span
+          className="peer-header-cell sortable"
+          onClick={() => toggleSort('return_pct')}
+          role="button"
+          tabIndex={0}
+        >
+          Return {sortBy === 'return_pct' && (sortOrder === 'asc' ? '↑' : '↓')}
+        </span>
+        <span className="peer-header-cell">Range</span>
       </div>
-      {rows.map((row) => (
-        <div key={row.symbol} className="peer-row">
+      {sortedRows.map((row, idx) => (
+        <div
+          key={row.symbol}
+          className={`peer-row ${onSymbolClick ? 'clickable' : ''}`}
+          onClick={() => onSymbolClick && onSymbolClick(row.symbol)}
+          role={onSymbolClick ? 'button' : undefined}
+          tabIndex={onSymbolClick ? 0 : undefined}
+        >
+          <span className="peer-rank">{idx + 1}</span>
           <span className="peer-symbol">{row.symbol}</span>
-          <span className={row.return_pct >= 0 ? 'peer-up' : 'peer-down'}>
-            {row.return_pct.toFixed(2)}%
+          <span className={`peer-return ${row.return_pct >= 0 ? 'peer-up' : 'peer-down'}`}>
+            <span className="peer-arrow">{row.return_pct >= 0 ? '▲' : '▼'}</span>
+            {row.return_pct >= 0 ? '+' : ''}{row.return_pct.toFixed(2)}%
           </span>
           <span className="peer-range">
             {String(row.start_date).slice(0, 10)} → {String(row.end_date).slice(0, 10)}
